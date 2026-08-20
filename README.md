@@ -221,6 +221,8 @@ mock 层单独跑会漏 5 条、误报 1 条（h16 把"颜色基本准确"当成
 
 ---
 
+> 一份可直接照讲的题目与方案简述：[docs/BRIEF.md](docs/BRIEF.md)
+
 ## 四、误判原因分析
 
 完整分析在 [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md)。要点：
