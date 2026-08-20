@@ -1,0 +1,9 @@
+# 核心功能零第三方依赖，Python 3.10+ 标准库即可运行（mock 模式）。
+#
+# 以下为可选依赖：
+#
+# 接真实 LLM（--mode real）需要 Anthropic SDK：
+anthropic>=1.0.0
+#
+# 跑测试需要 pytest：
+pytest>=8.0.0

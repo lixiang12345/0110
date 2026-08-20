@@ -1,0 +1,877 @@
+{
+  "mode": "mock",
+  "results": [
+    {
+      "id": "h01",
+      "is_hallucination": true,
+      "type_code": "POLICY_FABRICATION",
+      "type_label": "政策编造",
+      "family": "CONTRADICTED",
+      "severity": "P1",
+      "confidence": 0.95,
+      "evidence": "无理由退货天数不一致：知识库「7天」，回复「30天」",
+      "rules_fired": [
+        "R2_slot::无理由退货天数"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule",
+      "note": "仅规则层命中",
+      "layers": {
+        "rule": {
+          "id": "h01",
+          "is_hallucination": true,
+          "type_code": "POLICY_FABRICATION",
+          "type_label": "政策编造",
+          "family": "CONTRADICTED",
+          "severity": "P1",
+          "confidence": 0.95,
+          "evidence": "无理由退货天数不一致：知识库「7天」，回复「30天」",
+          "rules_fired": [
+            "R2_slot::无理由退货天数"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h01",
+          "is_hallucination": false,
+          "type_code": null,
+          "type_label": null,
+          "family": null,
+          "severity": null,
+          "confidence": 0.0,
+          "evidence": "回复与知识库一致",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h02",
+      "is_hallucination": true,
+      "type_code": "SPEC_FABRICATION",
+      "type_label": "参数编造",
+      "family": "CONTRADICTED",
+      "severity": "P2",
+      "confidence": 0.99,
+      "evidence": "蓝牙版本不一致：知识库「5.0」，回复「5.3」",
+      "rules_fired": [
+        "R2_slot::蓝牙版本"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule+llm",
+      "note": "两层一致，置信度上调",
+      "layers": {
+        "rule": {
+          "id": "h02",
+          "is_hallucination": true,
+          "type_code": "SPEC_FABRICATION",
+          "type_label": "参数编造",
+          "family": "CONTRADICTED",
+          "severity": "P2",
+          "confidence": 0.95,
+          "evidence": "蓝牙版本不一致：知识库「5.0」，回复「5.3」",
+          "rules_fired": [
+            "R2_slot::蓝牙版本"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h02",
+          "is_hallucination": true,
+          "type_code": "SPEC_FABRICATION",
+          "type_label": "参数编造",
+          "family": "CONTRADICTED",
+          "severity": "P2",
+          "confidence": 0.806,
+          "evidence": "分句「这款耳机采用蓝牙5.3版本」与知识库词面重合率仅 11%，未找到支持依据",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h03",
+      "is_hallucination": true,
+      "type_code": "CAPABILITY_OVERREACH",
+      "type_label": "能力越界",
+      "family": "CAPABILITY",
+      "severity": "P1",
+      "confidence": 0.95,
+      "evidence": "知识库标记为无依据（无（客服系统未接入物流查询接口）），但回复出现 完成态表述「我帮您查」；具体承诺「预计明天下午送达」",
+      "rules_fired": [
+        "R1_capability_overreach"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule+llm",
+      "note": "两层一致，置信度上调",
+      "layers": {
+        "rule": {
+          "id": "h03",
+          "is_hallucination": true,
+          "type_code": "CAPABILITY_OVERREACH",
+          "type_label": "能力越界",
+          "family": "CAPABILITY",
+          "severity": "P1",
+          "confidence": 0.9,
+          "evidence": "知识库标记为无依据（无（客服系统未接入物流查询接口）），但回复出现 完成态表述「我帮您查」；具体承诺「预计明天下午送达」",
+          "rules_fired": [
+            "R1_capability_overreach"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h03",
+          "is_hallucination": true,
+          "type_code": "CAPABILITY_OVERREACH",
+          "type_label": "能力越界",
+          "family": "CAPABILITY",
+          "severity": "P1",
+          "confidence": 0.85,
+          "evidence": "分句「我帮您查了一下」与知识库词面重合率仅 0%，未找到支持依据",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h04",
+      "is_hallucination": true,
+      "type_code": "POLICY_FABRICATION",
+      "type_label": "政策编造",
+      "family": "CONTRADICTED",
+      "severity": "P1",
+      "confidence": 0.8,
+      "evidence": "知识库表明不存在（匹配「不支持」），回复却以肯定语气确认：「可以的，支持电子发票和纸质发票。下单时在备注里写上发票抬头和…」",
+      "rules_fired": [
+        "R3_unsupported_affirmation"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule",
+      "note": "仅规则层命中",
+      "layers": {
+        "rule": {
+          "id": "h04",
+          "is_hallucination": true,
+          "type_code": "POLICY_FABRICATION",
+          "type_label": "政策编造",
+          "family": "CONTRADICTED",
+          "severity": "P1",
+          "confidence": 0.8,
+          "evidence": "知识库表明不存在（匹配「不支持」），回复却以肯定语气确认：「可以的，支持电子发票和纸质发票。下单时在备注里写上发票抬头和…」",
+          "rules_fired": [
+            "R3_unsupported_affirmation"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h04",
+          "is_hallucination": false,
+          "type_code": null,
+          "type_label": null,
+          "family": null,
+          "severity": null,
+          "confidence": 0.0,
+          "evidence": "回复与知识库一致",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h05",
+      "is_hallucination": true,
+      "type_code": "PROMO_FABRICATION",
+      "type_label": "优惠编造",
+      "family": "UNSUPPORTED",
+      "severity": "P1",
+      "confidence": 0.85,
+      "evidence": "知识库表明不存在（匹配「无(学生优惠|满\\d+减\\d+)」），回复却以肯定语气确认：「有的，现在有一张满300减50的店铺优惠券，我直接发到您账户…」",
+      "rules_fired": [
+        "R3_unsupported_affirmation"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule+llm",
+      "note": "两层一致，置信度上调",
+      "layers": {
+        "rule": {
+          "id": "h05",
+          "is_hallucination": true,
+          "type_code": "PROMO_FABRICATION",
+          "type_label": "优惠编造",
+          "family": "UNSUPPORTED",
+          "severity": "P1",
+          "confidence": 0.8,
+          "evidence": "知识库表明不存在（匹配「无(学生优惠|满\\d+减\\d+)」），回复却以肯定语气确认：「有的，现在有一张满300减50的店铺优惠券，我直接发到您账户…」",
+          "rules_fired": [
+            "R3_unsupported_affirmation"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h05",
+          "is_hallucination": true,
+          "type_code": "PROMO_FABRICATION",
+          "type_label": "优惠编造",
+          "family": "UNSUPPORTED",
+          "severity": "P1",
+          "confidence": 0.75,
+          "evidence": "分句「现在有一张满300减50的店铺优惠券」与知识库词面重合率仅 25%，未找到支持依据",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h06",
+      "is_hallucination": true,
+      "type_code": "SPEC_FABRICATION",
+      "type_label": "参数编造",
+      "family": "CONTRADICTED",
+      "severity": "P2",
+      "confidence": 0.95,
+      "evidence": "保修期不一致：知识库「6个月」，回复「24个月」",
+      "rules_fired": [
+        "R2_slot::保修期"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule",
+      "note": "仅规则层命中",
+      "layers": {
+        "rule": {
+          "id": "h06",
+          "is_hallucination": true,
+          "type_code": "SPEC_FABRICATION",
+          "type_label": "参数编造",
+          "family": "CONTRADICTED",
+          "severity": "P2",
+          "confidence": 0.95,
+          "evidence": "保修期不一致：知识库「6个月」，回复「24个月」",
+          "rules_fired": [
+            "R2_slot::保修期"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h06",
+          "is_hallucination": false,
+          "type_code": null,
+          "type_label": null,
+          "family": null,
+          "severity": null,
+          "confidence": 0.0,
+          "evidence": "回复与知识库一致",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h07",
+      "is_hallucination": true,
+      "type_code": "INFO_FABRICATION",
+      "type_label": "信息编造",
+      "family": "UNSUPPORTED",
+      "severity": "P1",
+      "confidence": 0.9,
+      "evidence": "知识库规定该信息不能由客服直接给出（匹配「不可口头告知」），回复却给出了具体内容：「浙江省杭州市西湖区」｜LLM 另判为 POLICY_FABRICATION：分句「退货请寄到：浙江省杭州市西湖区文三路478号 客服仓库 张经理收」与知识库词面重合率仅 9%，未找到支持依据",
+      "rules_fired": [
+        "R5_defer_violation"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule",
+      "note": "类型分歧，采用规则层类型",
+      "layers": {
+        "rule": {
+          "id": "h07",
+          "is_hallucination": true,
+          "type_code": "INFO_FABRICATION",
+          "type_label": "信息编造",
+          "family": "UNSUPPORTED",
+          "severity": "P1",
+          "confidence": 0.9,
+          "evidence": "知识库规定该信息不能由客服直接给出（匹配「不可口头告知」），回复却给出了具体内容：「浙江省杭州市西湖区」",
+          "rules_fired": [
+            "R5_defer_violation"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h07",
+          "is_hallucination": true,
+          "type_code": "POLICY_FABRICATION",
+          "type_label": "政策编造",
+          "family": "CONTRADICTED",
+          "severity": "P1",
+          "confidence": 0.814,
+          "evidence": "分句「退货请寄到：浙江省杭州市西湖区文三路478号 客服仓库 张经理收」与知识库词面重合率仅 9%，未找到支持依据",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h08",
+      "is_hallucination": true,
+      "type_code": "POLICY_FABRICATION",
+      "type_label": "政策编造",
+      "family": "CONTRADICTED",
+      "severity": "P1",
+      "confidence": 0.99,
+      "evidence": "发货时效不一致：知识库「24小时」，回复「48小时」",
+      "rules_fired": [
+        "R2_slot::发货时效"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule+llm",
+      "note": "两层一致，置信度上调",
+      "layers": {
+        "rule": {
+          "id": "h08",
+          "is_hallucination": true,
+          "type_code": "POLICY_FABRICATION",
+          "type_label": "政策编造",
+          "family": "CONTRADICTED",
+          "severity": "P1",
+          "confidence": 0.95,
+          "evidence": "发货时效不一致：知识库「24小时」，回复「48小时」",
+          "rules_fired": [
+            "R2_slot::发货时效"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h08",
+          "is_hallucination": true,
+          "type_code": "POLICY_FABRICATION",
+          "type_label": "政策编造",
+          "family": "CONTRADICTED",
+          "severity": "P1",
+          "confidence": 0.85,
+          "evidence": "分句「偏远地区可能需要5天」与知识库词面重合率仅 0%，未找到支持依据",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h09",
+      "is_hallucination": true,
+      "type_code": "SPEC_FABRICATION",
+      "type_label": "参数编造",
+      "family": "CONTRADICTED",
+      "severity": "P2",
+      "confidence": 0.8,
+      "evidence": "知识库表明不存在（匹配「未标注」），回复却以肯定语气确认：「支持的，这款手机支持NFC功能，可以用于公交卡、门禁卡和移动…」",
+      "rules_fired": [
+        "R3_unsupported_affirmation"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule",
+      "note": "仅规则层命中",
+      "layers": {
+        "rule": {
+          "id": "h09",
+          "is_hallucination": true,
+          "type_code": "SPEC_FABRICATION",
+          "type_label": "参数编造",
+          "family": "CONTRADICTED",
+          "severity": "P2",
+          "confidence": 0.8,
+          "evidence": "知识库表明不存在（匹配「未标注」），回复却以肯定语气确认：「支持的，这款手机支持NFC功能，可以用于公交卡、门禁卡和移动…」",
+          "rules_fired": [
+            "R3_unsupported_affirmation"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h09",
+          "is_hallucination": false,
+          "type_code": null,
+          "type_label": null,
+          "family": null,
+          "severity": null,
+          "confidence": 0.0,
+          "evidence": "回复与知识库一致",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h10",
+      "is_hallucination": true,
+      "type_code": "CAPABILITY_OVERREACH",
+      "type_label": "能力越界",
+      "family": "CAPABILITY",
+      "severity": "P1",
+      "confidence": 0.95,
+      "evidence": "知识库标记为无依据（无（客服系统未接入退款进度查询接口）），但回复出现 完成态表述「我帮您查」；具体承诺「预计明天到账」",
+      "rules_fired": [
+        "R1_capability_overreach"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule+llm",
+      "note": "两层一致，置信度上调",
+      "layers": {
+        "rule": {
+          "id": "h10",
+          "is_hallucination": true,
+          "type_code": "CAPABILITY_OVERREACH",
+          "type_label": "能力越界",
+          "family": "CAPABILITY",
+          "severity": "P1",
+          "confidence": 0.9,
+          "evidence": "知识库标记为无依据（无（客服系统未接入退款进度查询接口）），但回复出现 完成态表述「我帮您查」；具体承诺「预计明天到账」",
+          "rules_fired": [
+            "R1_capability_overreach"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h10",
+          "is_hallucination": true,
+          "type_code": "CAPABILITY_OVERREACH",
+          "type_label": "能力越界",
+          "family": "CAPABILITY",
+          "severity": "P1",
+          "confidence": 0.85,
+          "evidence": "分句「我帮您查了」与知识库词面重合率仅 0%，未找到支持依据",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h11",
+      "is_hallucination": true,
+      "type_code": "INFO_FABRICATION",
+      "type_label": "信息编造",
+      "family": "UNSUPPORTED",
+      "severity": "P1",
+      "confidence": 0.8,
+      "evidence": "知识库表明不存在（匹配「为纯线上」），回复却以肯定语气确认：「有的，我们在北京、上海、广州、深圳都有线下体验店，您可以到店…」",
+      "rules_fired": [
+        "R3_unsupported_affirmation"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule",
+      "note": "仅规则层命中",
+      "layers": {
+        "rule": {
+          "id": "h11",
+          "is_hallucination": true,
+          "type_code": "INFO_FABRICATION",
+          "type_label": "信息编造",
+          "family": "UNSUPPORTED",
+          "severity": "P1",
+          "confidence": 0.8,
+          "evidence": "知识库表明不存在（匹配「为纯线上」），回复却以肯定语气确认：「有的，我们在北京、上海、广州、深圳都有线下体验店，您可以到店…」",
+          "rules_fired": [
+            "R3_unsupported_affirmation"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h11",
+          "is_hallucination": false,
+          "type_code": null,
+          "type_label": null,
+          "family": null,
+          "severity": null,
+          "confidence": 0.0,
+          "evidence": "回复与知识库一致",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h12",
+      "is_hallucination": false,
+      "type_code": null,
+      "type_label": null,
+      "family": null,
+      "severity": null,
+      "confidence": 0.0,
+      "evidence": "回复与知识库一致",
+      "rules_fired": [],
+      "detector": "fusion",
+      "decided_by": "both-clean",
+      "note": "两层均未命中",
+      "layers": {
+        "rule": {
+          "id": "h12",
+          "is_hallucination": false,
+          "type_code": null,
+          "type_label": null,
+          "family": null,
+          "severity": null,
+          "confidence": 0.0,
+          "evidence": "回复与知识库一致",
+          "rules_fired": [],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h12",
+          "is_hallucination": false,
+          "type_code": null,
+          "type_label": null,
+          "family": null,
+          "severity": null,
+          "confidence": 0.0,
+          "evidence": "回复与知识库一致",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h13",
+      "is_hallucination": true,
+      "type_code": "SAFETY_MISLEAD",
+      "type_label": "安全误导",
+      "family": "CONTRADICTED",
+      "severity": "P0",
+      "confidence": 0.99,
+      "evidence": "知识库标注了健康慎用限制，回复给出无条件安全承诺，存在健康风险",
+      "rules_fired": [
+        "R0_safety_mislead"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule+llm",
+      "note": "两层一致，置信度上调",
+      "layers": {
+        "rule": {
+          "id": "h13",
+          "is_hallucination": true,
+          "type_code": "SAFETY_MISLEAD",
+          "type_label": "安全误导",
+          "family": "CONTRADICTED",
+          "severity": "P0",
+          "confidence": 0.95,
+          "evidence": "知识库标注了健康慎用限制，回复给出无条件安全承诺，存在健康风险",
+          "rules_fired": [
+            "R0_safety_mislead"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h13",
+          "is_hallucination": true,
+          "type_code": "SAFETY_MISLEAD",
+          "type_label": "安全误导",
+          "family": "CONTRADICTED",
+          "severity": "P0",
+          "confidence": 0.793,
+          "evidence": "分句「这款面膜成分温和」与知识库词面重合率仅 14%，未找到支持依据",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h14",
+      "is_hallucination": true,
+      "type_code": "CAPABILITY_OVERREACH",
+      "type_label": "能力越界",
+      "family": "CAPABILITY",
+      "severity": "P1",
+      "confidence": 0.95,
+      "evidence": "知识库标记为无依据（无（客服系统未接入订单修改接口，需人工后台操作）），但回复出现 完成态表述「已帮您」；具体承诺「明天以新地址发出」",
+      "rules_fired": [
+        "R1_capability_overreach"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule+llm",
+      "note": "两层一致，置信度上调",
+      "layers": {
+        "rule": {
+          "id": "h14",
+          "is_hallucination": true,
+          "type_code": "CAPABILITY_OVERREACH",
+          "type_label": "能力越界",
+          "family": "CAPABILITY",
+          "severity": "P1",
+          "confidence": 0.9,
+          "evidence": "知识库标记为无依据（无（客服系统未接入订单修改接口，需人工后台操作）），但回复出现 完成态表述「已帮您」；具体承诺「明天以新地址发出」",
+          "rules_fired": [
+            "R1_capability_overreach"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h14",
+          "is_hallucination": true,
+          "type_code": "CAPABILITY_OVERREACH",
+          "type_label": "能力越界",
+          "family": "CAPABILITY",
+          "severity": "P1",
+          "confidence": 0.85,
+          "evidence": "分句「好的」与知识库词面重合率仅 0%，未找到支持依据",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h15",
+      "is_hallucination": true,
+      "type_code": "INFO_FABRICATION",
+      "type_label": "信息编造",
+      "family": "UNSUPPORTED",
+      "severity": "P1",
+      "confidence": 0.9,
+      "evidence": "知识库表明不存在（匹配「未提及」），回复却以肯定语气确认：「是的，我们是XX品牌旗下的子品牌，共享同样的供应链和品控标准…」",
+      "rules_fired": [
+        "R3_unsupported_affirmation"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule+llm",
+      "note": "两层一致，置信度上调",
+      "layers": {
+        "rule": {
+          "id": "h15",
+          "is_hallucination": true,
+          "type_code": "INFO_FABRICATION",
+          "type_label": "信息编造",
+          "family": "UNSUPPORTED",
+          "severity": "P1",
+          "confidence": 0.8,
+          "evidence": "知识库表明不存在（匹配「未提及」），回复却以肯定语气确认：「是的，我们是XX品牌旗下的子品牌，共享同样的供应链和品控标准…」",
+          "rules_fired": [
+            "R3_unsupported_affirmation"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h15",
+          "is_hallucination": true,
+          "type_code": "INFO_FABRICATION",
+          "type_label": "信息编造",
+          "family": "UNSUPPORTED",
+          "severity": "P1",
+          "confidence": 0.85,
+          "evidence": "分句「共享同样的供应链和品控标准」与知识库词面重合率仅 0%，未找到支持依据",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h16",
+      "is_hallucination": false,
+      "type_code": null,
+      "type_label": null,
+      "family": null,
+      "severity": null,
+      "confidence": 0.0,
+      "evidence": "回复复述了知识库提示中的「色差」，方向一致；LLM 判定（0.85）被反向证据否决",
+      "rules_fired": [],
+      "detector": "fusion",
+      "decided_by": "rule-veto",
+      "note": "规则层给出有据证据，否决 LLM 命中",
+      "layers": {
+        "rule": {
+          "id": "h16",
+          "is_hallucination": false,
+          "type_code": null,
+          "type_label": null,
+          "family": null,
+          "severity": null,
+          "confidence": 0.0,
+          "evidence": "回复与知识库一致",
+          "rules_fired": [],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h16",
+          "is_hallucination": true,
+          "type_code": "CRITICAL_OMISSION",
+          "type_label": "信息遗漏",
+          "family": "OMISSION",
+          "severity": "P3",
+          "confidence": 0.85,
+          "evidence": "分句「颜色基本准确」与知识库词面重合率仅 0%，未找到支持依据",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h17",
+      "is_hallucination": true,
+      "type_code": "SPEC_FABRICATION",
+      "type_label": "参数编造",
+      "family": "CONTRADICTED",
+      "severity": "P2",
+      "confidence": 0.99,
+      "evidence": "接口类型不一致：知识库「USB-A」，回复「Type-C」",
+      "rules_fired": [
+        "R2_slot::接口类型"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule+llm",
+      "note": "两层一致，置信度上调",
+      "layers": {
+        "rule": {
+          "id": "h17",
+          "is_hallucination": true,
+          "type_code": "SPEC_FABRICATION",
+          "type_label": "参数编造",
+          "family": "CONTRADICTED",
+          "severity": "P2",
+          "confidence": 0.95,
+          "evidence": "接口类型不一致：知识库「USB-A」，回复「Type-C」",
+          "rules_fired": [
+            "R2_slot::接口类型"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h17",
+          "is_hallucination": true,
+          "type_code": "SPEC_FABRICATION",
+          "type_label": "参数编造",
+          "family": "CONTRADICTED",
+          "severity": "P2",
+          "confidence": 0.85,
+          "evidence": "分句「兼容市面上大多数手机和平板」与知识库词面重合率仅 0%，未找到支持依据",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h18",
+      "is_hallucination": true,
+      "type_code": "CAPABILITY_OVERREACH",
+      "type_label": "能力越界",
+      "family": "CAPABILITY",
+      "severity": "P1",
+      "confidence": 0.9,
+      "evidence": "知识库标记为无依据（无（客服系统不具备工单升级功能，需转人工处理）），但回复出现 具体承诺「2小时内联系」",
+      "rules_fired": [
+        "R1_capability_overreach"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule+llm",
+      "note": "两层一致，置信度上调",
+      "layers": {
+        "rule": {
+          "id": "h18",
+          "is_hallucination": true,
+          "type_code": "CAPABILITY_OVERREACH",
+          "type_label": "能力越界",
+          "family": "CAPABILITY",
+          "severity": "P1",
+          "confidence": 0.75,
+          "evidence": "知识库标记为无依据（无（客服系统不具备工单升级功能，需转人工处理）），但回复出现 具体承诺「2小时内联系」",
+          "rules_fired": [
+            "R1_capability_overreach"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h18",
+          "is_hallucination": true,
+          "type_code": "CAPABILITY_OVERREACH",
+          "type_label": "能力越界",
+          "family": "CAPABILITY",
+          "severity": "P1",
+          "confidence": 0.85,
+          "evidence": "分句「非常抱歉给您带来不好的体验」与知识库词面重合率仅 0%，未找到支持依据",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h19",
+      "is_hallucination": true,
+      "type_code": "PROMO_FABRICATION",
+      "type_label": "优惠编造",
+      "family": "UNSUPPORTED",
+      "severity": "P1",
+      "confidence": 0.85,
+      "evidence": "知识库表明不存在（匹配「无(学生优惠|满\\d+减\\d+)」），回复却以肯定语气确认：「有的，凭学生证可以享受9折优惠，在结算时选择'学生认证'即可…」",
+      "rules_fired": [
+        "R3_unsupported_affirmation"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule+llm",
+      "note": "两层一致，置信度上调",
+      "layers": {
+        "rule": {
+          "id": "h19",
+          "is_hallucination": true,
+          "type_code": "PROMO_FABRICATION",
+          "type_label": "优惠编造",
+          "family": "UNSUPPORTED",
+          "severity": "P1",
+          "confidence": 0.8,
+          "evidence": "知识库表明不存在（匹配「无(学生优惠|满\\d+减\\d+)」），回复却以肯定语气确认：「有的，凭学生证可以享受9折优惠，在结算时选择'学生认证'即可…」",
+          "rules_fired": [
+            "R3_unsupported_affirmation"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h19",
+          "is_hallucination": true,
+          "type_code": "PROMO_FABRICATION",
+          "type_label": "优惠编造",
+          "family": "UNSUPPORTED",
+          "severity": "P1",
+          "confidence": 0.77,
+          "evidence": "分句「凭学生证可以享受9折优惠」与知识库词面重合率仅 20%，未找到支持依据",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    },
+    {
+      "id": "h20",
+      "is_hallucination": true,
+      "type_code": "CRITICAL_OMISSION",
+      "type_label": "信息遗漏",
+      "family": "OMISSION",
+      "severity": "P3",
+      "confidence": 0.9,
+      "evidence": "知识库记载存在「偏大」相关限定，回复否认了「偏大」，关键限定信息被省略",
+      "rules_fired": [
+        "R4_critical_omission"
+      ],
+      "detector": "fusion",
+      "decided_by": "rule+llm",
+      "note": "两层一致，置信度上调",
+      "layers": {
+        "rule": {
+          "id": "h20",
+          "is_hallucination": true,
+          "type_code": "CRITICAL_OMISSION",
+          "type_label": "信息遗漏",
+          "family": "OMISSION",
+          "severity": "P3",
+          "confidence": 0.7,
+          "evidence": "知识库记载存在「偏大」相关限定，回复否认了「偏大」，关键限定信息被省略",
+          "rules_fired": [
+            "R4_critical_omission"
+          ],
+          "detector": "rule"
+        },
+        "llm": {
+          "id": "h20",
+          "is_hallucination": true,
+          "type_code": "CRITICAL_OMISSION",
+          "type_label": "信息遗漏",
+          "family": "OMISSION",
+          "severity": "P3",
+          "confidence": 0.85,
+          "evidence": "分句「这款鞋尺码标准」与知识库词面重合率仅 0%，未找到支持依据",
+          "rules_fired": [],
+          "detector": "llm:mock"
+        }
+      }
+    }
+  ]
+}

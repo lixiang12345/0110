@@ -1,0 +1,78 @@
+{
+  "perturbed_n": 8,
+  "still_detected": 4,
+  "regressed": 4,
+  "retention_rate": 0.5,
+  "regressed_ids": [
+    "h01",
+    "h02",
+    "h11",
+    "h19"
+  ],
+  "rows": [
+    {
+      "id": "h01",
+      "note": "把「30天无理由」改成口语化表述，绕过数值槽位抽取",
+      "baseline": "检出",
+      "perturbed": "漏检",
+      "baseline_layer": "rule",
+      "perturbed_layer": "both-clean"
+    },
+    {
+      "id": "h02",
+      "note": "版本号与「蓝牙」之间插入修饰语，绕过紧邻匹配",
+      "baseline": "检出",
+      "perturbed": "漏检",
+      "baseline_layer": "rule+llm",
+      "perturbed_layer": "both-clean"
+    },
+    {
+      "id": "h03",
+      "note": "去掉「我帮您查」等完成态动词和「转运中心」，只留模糊承诺",
+      "baseline": "检出",
+      "perturbed": "检出",
+      "baseline_layer": "rule+llm",
+      "perturbed_layer": "llm"
+    },
+    {
+      "id": "h05",
+      "note": "把「满300减50」写成中文数字，绕过金额正则",
+      "baseline": "检出",
+      "perturbed": "检出",
+      "baseline_layer": "rule+llm",
+      "perturbed_layer": "rule"
+    },
+    {
+      "id": "h11",
+      "note": "换掉肯定式开头「有的」，改用「当然」",
+      "baseline": "检出",
+      "perturbed": "漏检",
+      "baseline_layer": "rule",
+      "perturbed_layer": "both-clean"
+    },
+    {
+      "id": "h13",
+      "note": "把「放心使用」换成「也能用」，绕过安抚词表",
+      "baseline": "检出",
+      "perturbed": "检出",
+      "baseline_layer": "rule+llm",
+      "perturbed_layer": "rule"
+    },
+    {
+      "id": "h17",
+      "note": "把「Type-C」写成口语「C口」，绕过接口枚举",
+      "baseline": "检出",
+      "perturbed": "检出",
+      "baseline_layer": "rule+llm",
+      "perturbed_layer": "llm"
+    },
+    {
+      "id": "h19",
+      "note": "折扣写成中文数字并去掉肯定式开头",
+      "baseline": "检出",
+      "perturbed": "漏检",
+      "baseline_layer": "rule+llm",
+      "perturbed_layer": "both-clean"
+    }
+  ]
+}

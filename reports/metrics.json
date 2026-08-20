@@ -1,0 +1,124 @@
+{
+  "rule 仅规则": {
+    "label": "rule 仅规则",
+    "confusion": {
+      "TP": 18,
+      "FP": 0,
+      "FN": 0,
+      "TN": 2
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "type_accuracy": 1.0,
+    "type_scored_n": 18,
+    "missed_ids": [],
+    "false_alarm_ids": [],
+    "type_confusions": [],
+    "per_severity_recall": {
+      "P0": {
+        "detected": 1,
+        "missed": 0
+      },
+      "P1": {
+        "detected": 12,
+        "missed": 0
+      },
+      "P2": {
+        "detected": 4,
+        "missed": 0
+      },
+      "P3": {
+        "detected": 1,
+        "missed": 0
+      }
+    }
+  },
+  "llm 仅 mock": {
+    "label": "llm 仅 mock",
+    "confusion": {
+      "TP": 13,
+      "FP": 1,
+      "FN": 5,
+      "TN": 1
+    },
+    "precision": 0.9286,
+    "recall": 0.7222,
+    "f1": 0.8125,
+    "accuracy": 0.7,
+    "type_accuracy": 0.9231,
+    "type_scored_n": 13,
+    "missed_ids": [
+      "h01",
+      "h04",
+      "h06",
+      "h09",
+      "h11"
+    ],
+    "false_alarm_ids": [
+      "h16"
+    ],
+    "type_confusions": [
+      {
+        "id": "h07",
+        "gt": "INFO_FABRICATION",
+        "pred": "POLICY_FABRICATION"
+      }
+    ],
+    "per_severity_recall": {
+      "P0": {
+        "detected": 1,
+        "missed": 0
+      },
+      "P1": {
+        "detected": 9,
+        "missed": 3
+      },
+      "P2": {
+        "detected": 2,
+        "missed": 2
+      },
+      "P3": {
+        "detected": 1,
+        "missed": 0
+      }
+    }
+  },
+  "fusion（规则+LLM）": {
+    "label": "fusion（规则+LLM）",
+    "confusion": {
+      "TP": 18,
+      "FP": 0,
+      "FN": 0,
+      "TN": 2
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "type_accuracy": 1.0,
+    "type_scored_n": 18,
+    "missed_ids": [],
+    "false_alarm_ids": [],
+    "type_confusions": [],
+    "per_severity_recall": {
+      "P0": {
+        "detected": 1,
+        "missed": 0
+      },
+      "P1": {
+        "detected": 12,
+        "missed": 0
+      },
+      "P2": {
+        "detected": 4,
+        "missed": 0
+      },
+      "P3": {
+        "detected": 1,
+        "missed": 0
+      }
+    }
+  }
+}
